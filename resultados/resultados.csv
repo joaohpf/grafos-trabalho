@@ -1,0 +1,28 @@
+cenario,V,E,algoritmo,pares,tempo_ms,memoria_kib,visitados,max_fronteira,saltos,custo_pesos,obs
+1-uniforme,1000,3000,BFS,10,0.26,50.6,417.5,483.5,4.1,4.1,
+1-uniforme,1000,3000,DFS,10,0.631,90.0,673.6,1951.3,599.5,599.5,
+1-uniforme,1000,3000,Dijkstra,10,0.633,106.5,417.5,483.5,4.1,4.1,"BFS x Dijkstra: 10/10 rotas idênticas, 10/10 com o mesmo nº de saltos"
+2-variado,1000,3000,BFS,10,0.275,39.6,347.2,423,3.5,178,
+2-variado,1000,3000,DFS,10,0.785,84.1,580.5,1685.2,493.7,25094.5,
+2-variado,1000,3000,Dijkstra,10,1.182,115.8,455.3,733.6,5.8,123.9,"BFS x Dijkstra: 2/10 rotas idênticas, 3/10 com o mesmo nº de saltos"
+3-cadeia,1000,999,BFS,1,0.323,55.0,1000,1,999,999,
+3-cadeia,1000,999,DFS,1,0.45,86.5,1000,1,999,999,
+3-cadeia,1000,999,Dijkstra,1,0.557,136.3,1000,1,999,999,"BFS x Dijkstra: 1/1 rotas idênticas, 1/1 com o mesmo nº de saltos | DFS recursiva -> limite padrão (1000): RecursionError | limite ampliado: ok (profundidade 1000)"
+1-uniforme,10000,30000,BFS,10,5.334,362.2,3695.7,4462.6,4.8,4.8,
+1-uniforme,10000,30000,DFS,10,6.915,669.5,3454.2,12246.6,3336.1,3336.1,
+1-uniforme,10000,30000,Dijkstra,10,13.194,1086.1,3695.7,4462.6,4.8,4.8,"BFS x Dijkstra: 10/10 rotas idênticas, 10/10 com o mesmo nº de saltos"
+2-variado,10000,30000,BFS,10,5.137,466.6,4115.8,5284.5,5.2,262.9,
+2-variado,10000,30000,DFS,10,8.027,766.3,4811,14140.5,4354.2,219549.1,
+2-variado,10000,30000,Dijkstra,10,19.375,1592.8,5102.8,7338.2,9.6,167.8,"BFS x Dijkstra: 2/10 rotas idênticas, 2/10 com o mesmo nº de saltos"
+3-cadeia,10000,9999,BFS,1,3.214,433.0,10000,1,9999,9999,
+3-cadeia,10000,9999,DFS,1,4.164,944.5,10000,1,9999,9999,
+3-cadeia,10000,9999,Dijkstra,1,5.586,1476.1,10000,1,9999,9999,"BFS x Dijkstra: 1/1 rotas idênticas, 1/1 com o mesmo nº de saltos | DFS recursiva -> limite padrão (1000): RecursionError | limite ampliado: ok (profundidade 10000)"
+1-uniforme,50000,150000,BFS,10,72.219,3026.4,24405.3,26735,6.4,6.4,
+1-uniforme,50000,150000,DFS,10,107.581,4994.5,30787.7,88763.8,27687.3,27687.3,
+1-uniforme,50000,150000,Dijkstra,10,127.974,7955.3,24405.3,26735,6.4,6.4,"BFS x Dijkstra: 10/10 rotas idênticas, 10/10 com o mesmo nº de saltos"
+2-variado,50000,150000,BFS,10,58.969,3127.1,22515,24864.7,6.4,335.9,
+2-variado,50000,150000,DFS,10,102.128,4960.5,29309.1,83125.9,25102,1272627.7,
+2-variado,50000,150000,Dijkstra,10,226.945,10306.2,29923.5,36360,10.9,210.1,"BFS x Dijkstra: 0/10 rotas idênticas, 1/10 com o mesmo nº de saltos"
+3-cadeia,50000,49999,BFS,1,24.193,3841.0,50000,1,49999,49999,
+3-cadeia,50000,49999,DFS,1,29.099,5888.5,50000,1,49999,49999,
+3-cadeia,50000,49999,Dijkstra,1,40.126,9805.9,50000,1,49999,49999,"BFS x Dijkstra: 1/1 rotas idênticas, 1/1 com o mesmo nº de saltos | DFS recursiva -> limite padrão (1000): RecursionError | limite ampliado: ok (profundidade 50000)"
