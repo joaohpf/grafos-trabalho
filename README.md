@@ -13,7 +13,7 @@ benchmarks/benchmark.py Bateria de benchmarks (V = 1.000, 10.000, 50.000) + grá
 tests/                  Testes automatizados (pytest)
 dados/campus.txt        Grafo de exemplo do enunciado
 resultados/             CSV e gráficos gerados
-relatorio/              Relatório técnico (PDF/DOCX)
+relatorio/              Relatório técnico no padrão ABNT (PDF/DOCX)
 ```
 
 ## Como executar
