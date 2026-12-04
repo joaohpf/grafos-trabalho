@@ -31,6 +31,7 @@ ALGORITMOS = {"BFS": bfs, "DFS": dfs, "Dijkstra": dijkstra}
 
 
 def peso_caminho(g, caminho):
+    """Soma os pesos das arestas de um caminho (custo real da rota)."""
     total = 0
     for a, b in zip(caminho, caminho[1:]):
         total += min(w for v, w in g.vizinhos(a) if v == b)
@@ -52,6 +53,7 @@ def medir(func, g, o, d, repeticoes):
 
 
 def cenarios(tamanhos):
+    """Gera (nome do cenário, V, grafo) para cada tamanho e cenário."""
     for v in tamanhos:
         yield "1-uniforme", v, grafo_aleatorio(v, 3 * v, 1, 1, semente=v)
         yield "2-variado", v, grafo_aleatorio(v, 3 * v, 1, 100, semente=v)
@@ -86,6 +88,7 @@ def testar_recursao(g, o, d):
 
 
 def main():
+    """Executa a bateria de benchmarks e salva CSV e gráficos em resultados/."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--rapido", action="store_true")
     ap.add_argument("--repeticoes", type=int, default=3)
@@ -138,6 +141,7 @@ def main():
 
 
 def gerar_graficos(linhas):
+    """Gera os gráficos Tempo x Vértices e Memória x Vértices (um painel por cenário)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

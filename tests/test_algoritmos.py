@@ -1,3 +1,4 @@
+"""Testes automatizados (pytest): leitor do grafo, BFS, DFS, Dijkstra e cenário de estresse."""
 import os
 import random
 import sys
@@ -14,6 +15,7 @@ DADOS = os.path.join(os.path.dirname(__file__), "..", "dados", "campus.txt")
 
 @pytest.fixture
 def campus():
+    """Grafo de exemplo do enunciado (dados/campus.txt)."""
     return Grafo.de_arquivo(DADOS)
 
 

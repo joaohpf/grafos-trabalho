@@ -5,16 +5,23 @@ Suporta arestas direcionadas (D) ou não direcionadas (ND) com pesos positivos (
 
 
 class Grafo:
+    """Grafo ponderado representado por lista de adjacência (dicionário de listas)."""
     def __init__(self, direcionado=False):
+        """Cria um grafo vazio; direcionado=True para arestas D, False para ND."""
         self.direcionado = direcionado
         self.adj = {}  # vertice -> lista de (vizinho, peso)
         self.arestas = []  # lista original de (u, v, peso)
 
     def adicionar_vertice(self, v):
+        """Adiciona o vértice v, se ainda não existir."""
         if v not in self.adj:
             self.adj[v] = []
 
     def adicionar_aresta(self, u, v, peso=1):
+        """Adiciona a aresta u -> v com peso > 0 (e v -> u se o grafo for ND).
+
+        Lança ValueError se o peso não for positivo.
+        """
         if peso <= 0:
             raise ValueError(f"Peso deve ser positivo (w > 0): {u}-{v} = {peso}")
         self.adicionar_vertice(u)
@@ -25,12 +32,15 @@ class Grafo:
             self.adj[v].append((u, peso))
 
     def vizinhos(self, v):
+        """Retorna a lista de pares (vizinho, peso) de v."""
         return self.adj.get(v, [])
 
     def num_vertices(self):
+        """Retorna o número de vértices."""
         return len(self.adj)
 
     def num_arestas(self):
+        """Retorna o número de arestas cadastradas (cada aresta ND conta uma vez)."""
         return len(self.arestas)
 
     @classmethod
@@ -64,6 +74,7 @@ class Grafo:
         return g
 
     def salvar(self, caminho):
+        """Grava o grafo no mesmo formato de texto aceito por de_arquivo."""
         tipo = "D" if self.direcionado else "ND"
         arestas = self.arestas
         with open(caminho, "w", encoding="utf-8") as f:

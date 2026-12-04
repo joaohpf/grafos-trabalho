@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 
 @dataclass
 class ResultadoCaminho:
+    """Resultado padronizado devolvido por bfs, dfs, dfs_recursivo e dijkstra."""
     algoritmo: str
     caminho: list = field(default_factory=list)
     custo: float = float("inf")
@@ -21,10 +22,12 @@ class ResultadoCaminho:
 
     @property
     def encontrado(self):
+        """True se existe caminho entre origem e destino."""
         return len(self.caminho) > 0
 
 
 def _reconstruir(pais, origem, destino):
+    """Monta o caminho de origem a destino seguindo o dicionário de pais."""
     if destino not in pais:
         return []
     caminho = []
@@ -107,6 +110,7 @@ def dfs_recursivo(grafo, origem, destino):
     caminho = []
 
     def visitar(u, prof):
+        """Visita u recursivamente; retorna True quando alcança o destino."""
         visitados.add(u)
         res.visitados += 1
         caminho.append(u)
